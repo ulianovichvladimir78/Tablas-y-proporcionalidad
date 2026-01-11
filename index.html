@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Hoja Excel | Completar tabla</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <!-- Marca de agua y firma (base oficial) -->
+  <img class="watermark" src="assets/escudo.jpg" alt="Escudo"/>
+  <img class="signature" src="assets/firma.png" alt="Firma"/>
+  <div class="author">Autor: El Ruso</div>
+
+  <main class="app">
+    <header class="oda-header">
+      <h1>Tablas y proporcionalidad | ODA</h1>
+      <div class="sub">
+        <div class="line"><span class="label">Contenido:</span> Completar una tabla usando relaciones proporcionales (a partir de un caso base).</div>
+        <div class="line"><span class="label">PDA:</span> Usa tablas para resolver problemas del contexto; identifica patrones y verifica resultados.</div>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Instrucciones</h2>
+      <ol>
+        <li>Abre la hoja de cálculo.</li>
+        <li>Completa la tabla con las cantidades que corresponden.</li>
+        <li>Cada celda se revisa al escribir: <b>verde</b> si está bien, <b>rojo</b> si está mal.</li>
+        <li>Cuando completes toda la tabla, aparecerá el siguiente problema.</li>
+      </ol>
+
+      <div class="row">
+        <button id="btnOpen" class="btn primary">Abrir hoja de cálculo</button>
+        <button id="btnReset" class="btn">Reiniciar</button>
+      </div>
+
+      <div class="status">
+        <div><span class="pill">Progreso</span> <span id="progressText">0 / 0</span></div>
+        <div><span class="pill">Tiempo</span> <span id="timeText">00:00</span></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ventana tipo Excel -->
+  <div id="excelOverlay" class="overlay" aria-hidden="true">
+    <div class="excel-window" role="dialog" aria-modal="true" aria-labelledby="excelTitle">
+      <div class="excel-topbar">
+        <div class="excel-tabs">
+          <span class="tab">Archivo</span>
+          <span class="tab">Editar</span>
+          <span class="tab active">Fórmula</span>
+        </div>
+        <div class="excel-title" id="excelTitle">Edición normal</div>
+        <button id="btnClose" class="excel-close" aria-label="Cerrar">×</button>
+      </div>
+
+      <div class="excel-problembar">
+        <div class="problem-meta">
+          <div class="problem-title" id="problemTitle">Problema 1</div>
+          <div class="problem-sub" id="problemSub">Completa la tabla para diferentes cantidades de personas.</div>
+        </div>
+        <div class="problem-actions">
+          <button id="btnNextProblem" class="btn small primary" disabled>Siguiente problema</button>
+        </div>
+      </div>
+
+      <div class="excel-sheet table-mode">
+        <div class="table-wrap">
+          <table class="ingredient-table" id="ingredientTable" aria-label="Tabla de ingredientes">
+            <!-- Se construye con JavaScript -->
+          </table>
+        </div>
+      </div>
+
+      <div class="excel-footer">
+        <div class="hint" id="hintText">Escribe números (también puedes usar fracciones como 1/2 o 1 1/2).</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="completeOverlay" class="complete" aria-hidden="true">
+    <div class="complete-card">
+      <h2>¡Completaste la ODA!</h2>
+      <p>Buen trabajo. Puedes reiniciar para practicar de nuevo.</p>
+      <button id="btnRestart" class="btn primary">Reiniciar</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

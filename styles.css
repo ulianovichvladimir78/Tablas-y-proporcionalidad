@@ -1,0 +1,432 @@
+/* ODA Matemáticas (tema azul) — base limpia y legible */
+:root{
+  --bg1:#071b3a;
+  --bg2:#0b2f63;
+  --card:rgba(255,255,255,.92);
+  --ink:#0b1320;
+  --muted:#526075;
+  --primary:#0b5bd3;
+  --primary2:#0a49a8;
+  --border:rgba(10,25,55,.25);
+  --shadow: 0 18px 45px rgba(0,0,0,.28);
+  --radius:16px;
+  --excel:#f6f7fb;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  color:var(--ink);
+  background: radial-gradient(1200px 700px at 20% 10%, #1f6fe6 0%, transparent 55%),
+              radial-gradient(900px 650px at 85% 65%, #0cc0ff 0%, transparent 60%),
+              linear-gradient(135deg, var(--bg1), var(--bg2));
+  overflow-x:hidden;
+}
+
+.app{max-width:980px; margin:0 auto; padding:32px 16px 80px;}
+
+.oda-header{
+  background: rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius: var(--radius);
+  padding: 18px 18px 14px;
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(0,0,0,.18);
+}
+.oda-header h1{
+  margin:0 0 8px;
+  font-size: 26px;
+  letter-spacing:.2px;
+}
+.sub{font-size:14px; line-height:1.35; opacity:.95}
+.sub .label{font-weight:700; opacity:1}
+
+.card{
+  margin-top:16px;
+  background: var(--card);
+  border:1px solid rgba(255,255,255,.5);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.card h2{margin:0 0 8px; font-size:18px}
+.card ol{margin:8px 0 14px 18px; color:var(--muted)}
+code{background:rgba(11,91,211,.08); border:1px solid rgba(11,91,211,.18); padding:1px 6px; border-radius:10px}
+
+.row{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+.btn{
+  border:1px solid rgba(0,0,0,.10);
+  background:#fff;
+  color:var(--ink);
+  padding:10px 14px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+  box-shadow: 0 10px 22px rgba(0,0,0,.10);
+}
+.btn:hover{transform: translateY(-1px)}
+.btn:active{transform: translateY(0px)}
+.btn.primary{
+  background: linear-gradient(180deg, var(--primary), var(--primary2));
+  color:#fff;
+  border-color: rgba(255,255,255,.18);
+}
+.btn.small{padding:8px 10px; border-radius:10px; box-shadow:none}
+
+.status{
+  display:flex; justify-content:space-between; gap:10px;
+  margin-top:12px; color:var(--muted); font-size:14px;
+}
+.pill{
+  display:inline-block; padding:3px 10px; border-radius:999px;
+  background: rgba(11,91,211,.10);
+  border:1px solid rgba(11,91,211,.18);
+  color:#1149a6; font-weight:700; margin-right:6px;
+}
+
+/* Marca de agua / firma */
+.watermark{
+  position:fixed;
+  width:95px;
+  left:14px;
+  bottom:14px;
+  opacity:.35;
+  pointer-events:none;
+  z-index:2;
+}
+.signature{
+  position:fixed;
+  width:100px;
+  right:14px;
+  bottom:10px;
+  opacity:1;
+  pointer-events:none;
+  z-index:2;
+}
+.author{
+  position:fixed;
+  right:14px;
+  bottom:118px;
+  color:rgba(255,255,255,.85);
+  font-weight:700;
+  font-size:14px;
+  text-shadow: 0 2px 10px rgba(0,0,0,.35);
+  z-index:2;
+}
+
+/* Overlay Excel */
+.overlay{
+  position:fixed; inset:0;
+  background: rgba(0,0,0,.55);
+  display:none;
+  align-items:center; justify-content:center;
+  padding: 18px;
+  z-index:10;
+}
+.overlay.show{display:flex}
+
+.excel-window{
+  width:min(980px, 98vw);
+  height:min(620px, 92vh);
+  background: var(--excel);
+  border-radius: 14px;
+  overflow:hidden;
+  box-shadow: 0 24px 70px rgba(0,0,0,.45);
+  border: 1px solid rgba(255,255,255,.18);
+  display:flex;
+  flex-direction:column;
+}
+
+.excel-topbar{
+  background: linear-gradient(180deg, #0a3a7a, #082f62);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  padding: 10px 10px;
+  gap:10px;
+}
+.excel-tabs{display:flex; gap:8px; align-items:center}
+.tab{
+  padding:6px 10px;
+  border-radius:10px;
+  background: rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.12);
+  font-size:13px;
+}
+.tab.active{background: rgba(255,255,255,.18)}
+.excel-title{
+  margin-left:auto;
+  font-weight:700;
+  font-size:13px;
+  opacity:.95;
+}
+.excel-close{
+  width:34px; height:34px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.20);
+  background: rgba(255,255,255,.12);
+  color:#fff;
+  font-size:20px;
+  cursor:pointer;
+}
+.excel-close:hover{background: rgba(255,255,255,.20)}
+
+.excel-formula{
+  display:flex; gap:10px;
+  align-items:center;
+  padding: 10px;
+  border-bottom:1px solid rgba(0,0,0,.08);
+  background:#fff;
+}
+.fx{
+  width:32px; height:32px;
+  border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  background: rgba(11,91,211,.10);
+  border:1px solid rgba(11,91,211,.18);
+  color:#1149a6;
+  font-weight:800;
+}
+.formula-input{
+  flex:1;
+  height:36px;
+  border-radius:10px;
+  border:1px solid rgba(0,0,0,.14);
+  padding: 0 10px;
+  font-size:14px;
+}
+
+.excel-sheet{
+  position:relative;
+  flex:1;
+  background: #ffffff;
+  display:grid;
+  grid-template-columns: 52px 1fr;
+  grid-template-rows: 34px 1fr;
+}
+
+.col-headers{
+  grid-column:2;
+  grid-row:1;
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns: 88px;
+  border-bottom:1px solid rgba(0,0,0,.10);
+  background: #f2f4f8;
+}
+.col-headers div{
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; color:#39485c;
+  border-right:1px solid rgba(0,0,0,.08);
+}
+
+.row-headers{
+  grid-column:1;
+  grid-row:2;
+  display:grid;
+  grid-auto-rows: 36px;
+  border-right:1px solid rgba(0,0,0,.10);
+  background: #f2f4f8;
+}
+.row-headers div{
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; color:#39485c;
+  border-bottom:1px solid rgba(0,0,0,.08);
+}
+
+.grid{
+  grid-column:2;
+  grid-row:2;
+  display:grid;
+  grid-template-columns: repeat(8, 88px);
+  grid-auto-rows: 36px;
+}
+
+.cell{
+  border-right:1px solid rgba(0,0,0,.08);
+  border-bottom:1px solid rgba(0,0,0,.08);
+  padding: 6px 8px;
+  font-size:14px;
+  color:#0b1320;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+}
+.cell.left{justify-content:flex-start}
+.cell.input{
+  background: rgba(255, 214, 0, .28);
+  outline: 2px solid rgba(255, 214, 0, .75);
+  font-weight:800;
+}
+.cell.ok{
+  background: rgba(0, 180, 90, .18);
+  outline:2px solid rgba(0, 180, 90, .55);
+}
+.cell.bad{
+  background: rgba(255, 60, 60, .16);
+  outline:2px solid rgba(255, 60, 60, .55);
+}
+
+.excel-footer{
+  padding: 10px 12px;
+  border-top:1px solid rgba(0,0,0,.08);
+  background:#fff;
+  font-size:14px;
+  color: var(--muted);
+}
+.hint b{color:#0b5bd3}
+
+.complete{
+  position:fixed; inset:0;
+  background: rgba(0,0,0,.62);
+  display:none;
+  align-items:center; justify-content:center;
+  z-index:20;
+  padding: 18px;
+}
+.complete.show{display:flex}
+.complete-card{
+  width:min(520px, 92vw);
+  background: rgba(255,255,255,.96);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.45);
+  border: 1px solid rgba(255,255,255,.5);
+}
+.complete-card h2{margin:0 0 8px}
+.complete-card p{margin:0 0 14px; color: var(--muted)}
+
+
+/* Barra del problema dentro de Excel */
+.excel-problembar{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px;
+  padding:10px 12px;
+  background: rgba(11,91,211,.06);
+  border-bottom: 1px solid rgba(10,25,55,.18);
+}
+.problem-title{
+  font-weight:900;
+  color:#0b2f63;
+  font-size:15px;
+}
+.problem-sub{
+  color: var(--muted);
+  font-size:13px;
+  margin-top:2px;
+}
+.problem-actions{display:flex; gap:8px; align-items:center}
+
+/* Modo tabla */
+.excel-sheet.table-mode{
+  /*
+    Importante:
+    El contenedor .excel-sheet está definido arriba como grid (para el modo “celdas”).
+    En modo tabla, cancelamos ese grid para que la tabla ocupe todo el espacio.
+  */
+  display:block;
+  grid-template-columns: none;
+  grid-template-rows: none;
+  padding:12px;
+}
+.table-wrap{
+  width:100%;
+  overflow:auto;
+  border:1px solid rgba(10,25,55,.18);
+  border-radius:12px;
+  background:#fff;
+  height:100%;
+}
+
+.ingredient-table{
+  width:100%;
+  border-collapse:collapse;
+  min-width: 920px;
+}
+.ingredient-table th, .ingredient-table td{
+  border:1px solid rgba(10,25,55,.12);
+  padding:10px 10px;
+  text-align:center;
+  font-size:14px;
+}
+.ingredient-table thead th{
+  position:sticky; top:0;
+  background: linear-gradient(180deg, #eef4ff, #ffffff);
+  color:#103a80;
+  z-index:2;
+}
+.ingredient-table td.people{
+  font-weight:900;
+  color:#103a80;
+  background: rgba(11,91,211,.05);
+  position:sticky; left:0;
+  z-index:1;
+}
+.ingredient-table td.base{
+  background: rgba(246,247,251,1);
+  color:#1b2a44;
+  font-weight:700;
+}
+.ingredient-table th .unit{
+  display:block;
+  font-size:12px;
+  color: var(--muted);
+  font-weight:700;
+  margin-top:2px;
+}
+
+/* Inputs con retroalimentación */
+.cell-input{
+  width:100%;
+  padding:8px 10px;
+  border-radius:10px;
+  border:1px solid rgba(10,25,55,.22);
+  background: rgba(246,247,251,1);
+  font-weight:800;
+  text-align:center;
+  outline:none;
+}
+.cell-input:focus{
+  border-color: rgba(11,91,211,.55);
+  box-shadow: 0 0 0 3px rgba(11,91,211,.15);
+  background:#fff;
+}
+.cell-input.ok{
+  background: rgba(46, 204, 113, 0.25);
+  border-color: rgba(46, 204, 113, 0.55);
+}
+.cell-input.bad{
+  background: rgba(231, 76, 60, 0.20);
+  border-color: rgba(231, 76, 60, 0.55);
+}
+
+/* Display final (cuando la respuesta ya es correcta) */
+.cell-display{
+  width:100%;
+  padding:8px 10px;
+  border-radius:10px;
+  border:1px solid rgba(10,25,55,.22);
+  background: rgba(246,247,251,1);
+  font-weight:800;
+  text-align:center;
+  display:block;
+  user-select:none;
+}
+.cell-display.ok{
+  background: rgba(46, 204, 113, 0.25);
+  border-color: rgba(46, 204, 113, 0.55);
+}
+.cell-display.bad{
+  background: rgba(231, 76, 60, 0.20);
+  border-color: rgba(231, 76, 60, 0.55);
+}
+.cell-display strong{
+  font-weight:900;
+}
+
+/* Ajustes responsivos del modal */
+@media (max-width: 760px){
+  .ingredient-table{min-width: 760px;}
+}
